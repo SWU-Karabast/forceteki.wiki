@@ -8,7 +8,8 @@ If you're just getting started:
 
 3. Head to [[Card Implementation Quickstart]]
 
-If you are:
+
+Otherwise, if you are:
 
 - Looking for advanced details on card implementation, see [[Advanced Card Behaviors]] and [[Card Components Reference]]
 
