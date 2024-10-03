@@ -1,3 +1,8 @@
+# Advanced card implementation
+This guide gives some additional detail beyond the quickstart on how to implement cards and a reference for the components used in card implementations.
+
+- See [Advanced behaviors](#advanced-behaviors)
+ 
 # Advanced behaviors
 This section describes features for handling more complex card card behaviors.
 
