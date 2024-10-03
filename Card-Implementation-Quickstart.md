@@ -8,7 +8,7 @@ This code was ported from the [Ringteki codebase](https://github.com/ringteki/ri
 We have a policy of creating at least one unit test with each new card. Please see the [[Card Testing Guide (WIP)]] and [[Test Cheat Sheet]] for details.
 
 ## Debugging
-If you are having issues with your card implementation, see the [Debugging Guide](./debugging-guide.md).
+If you are having issues with your card implementation, see the [[Debugging Guide]].
 
 # Set up for implementation
 
