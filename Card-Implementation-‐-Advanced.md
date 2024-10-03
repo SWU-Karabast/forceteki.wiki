@@ -1,10 +1,10 @@
-# Advanced usage
+# Advanced behaviors
 This section describes features for handling more complex card card behaviors.
 
-### The word "if"
+## The word "if"
 Many cards will have an effect conditioned with "if", e.g. "if [X], do [Y]." How exactly to implement this condition depends on whether it is being used in a triggered or action ability vs constant abilities.
 
-#### If conditions in triggered / action abilities
+### If conditions in triggered / action abilities
 If an effect in a triggered or action ability has the word "if", _except in the special case of "if you do,"_ then use `AbilityHelper.immediateEffects.conditional().` See Jedha Agitator:
 ```typescript
 this.addOnAttackAbility({
@@ -21,7 +21,7 @@ this.addOnAttackAbility({
 ```
 
 <!-- TODO: fill this out when we add "if you do" support -->
-#### Special case: "if you do"
+### Special case: "if you do"
 Abilities that say "if you do," usually in the form "you may [X]. If you do, then [Y]", are not yet supported.
 
 #### If conditions in constant abilities
@@ -35,10 +35,10 @@ this.addConstantAbility({
 });
 ```
 
-### Abilities with multiple effects
+## Abilities with multiple effects
 If a card ability has multiple discrete effects, use one of the following "meta-effects" which allow chaining other effects together.
 
-#### Effects resolving in the same window
+### Effects resolving in the same window
 In most cases, when an ability says to do multiple things they are being resolved simultaneously in the same window. These are typically worded in one of the following forms:
 
 - **"Do [X] and do [Y]."** Covert Strength: "Heal 2 damage from a unit and give an Experience token to it."
@@ -64,7 +64,7 @@ this.setEventAbility({
 });
 ```
 
-#### Effects resolved sequentially
+### Effects resolved sequentially
 In some specific cases, the ability will indicate that an effect(s) should be fully resolved before the next effect(s) take place. This is usually indicated in one of two ways:
 
 - **The word "then."** Leia leader: "Attack with a Rebel unit. Then, you may attack with another Rebel unit."
@@ -117,18 +117,18 @@ private buildBountyHunterAttackEffect() {
 }
 ```
 
-#### Resolving targets inside an effect chain
+### Resolving targets inside an effect chain
 One current drawback of `simultaneous()` and `sequential()` is that you cannot use a standard target resolver inside of the chain. For situations where you need to resolve a target in an effect sequence (such as the Headhunting example above), use the helper tool `AbilityHelper.immediateEffects.selectCard()`.
 
 As shown above, `selectCard()` has an `innerSystem` property which declares the system that is being targeted for. It also supports all of the same filtering and condition options as `targetResolver`.
 
-## Ability building blocks
+# Ability building blocks
 This section describes some of the major components that are used in the definitions of abilities:
 - Context objects
 - Game systems
 - Target resolvers
 
-### Context object
+## Context object
 
 When the game starts to resolve an ability, it creates a context object for that ability. Generally, the context ability has the following structure:
 
@@ -152,7 +152,7 @@ class AbilityContext {
 
 `context.source` is the card with the ability being used, and `context.player` is the player who is using the ability (almost always the controller of the `context.source`). When implementing actions and other triggered abilities, `context` should almost always be used (instead of `this`) to reference cards or players.  The only exception is that `this.game` can be used as an alternative to `context.game`.
 
-#### `context.source` and upgrades
+### `context.source` and upgrades
 
 Note that in the case of upgrade abilities that give an ability to the attached card, `context.source` has to be used slightly differently than normal:
 ```typescript
@@ -171,7 +171,7 @@ Whereas in most cases `context.source` refers to `this` (i.e., the source card o
 
 `when: { onAttackDeclared: (event, context) => event.attack.attacker === this.parentCard }`
 
-### Target resolvers
+## Target resolvers
 
 Most ability types (other than constant, keyword, and replacement abilities) can specify to 'choose' or otherwise target a specific card. This should be implemented using a "target resolver," which defines a set of criteria that will be used to select the set of target cards to allow the player to choose between. Target resolvers are provided using `targetResolver` or `targetResolvers` property. 
 
@@ -191,7 +191,7 @@ this.addOnAttackAbility({
 
 See additional details in the [GameSystems](#game-systems) section below. If an array of game systems is specified in `immediateEffect`, then the target only needs to meet the requirements of one of them.
 
-#### Target filtering
+### Target filtering
 As mentioned above, targets can be filtered using one of multiple properties. The `cardCondition` property is the most flexible but the most cumbersome to write and to read, as it requires passing a handler function. Since most ability targets are restricted by a simple category such as "non-leader unit" or "friendly ground unit", properties are available for filtering on these attributes (see example below).
 
 **'Wildcard' enum types:** for location and card type, we have a concept of "wildcard" enum types which represent more than one concrete value. For example, `Location.SpaceArena` and `Location.GroundArena` are concrete locations, but `WildcardLocation.AnyArena` is a value that represents both (or either) for matching and filtering purposes. Similarly for card types, we have values such as `WildcardCardType.Unit` which represents leader and non-leader units as well as token units. For a detailed list, see [Constants.ts](server\game\core\Constants.ts).
@@ -219,14 +219,14 @@ this.addWhenPlayedAbility({
 });
 ```
 
-#### Multiple targets
+### Multiple targets
 
 Some card abilities require multiple targets. These may be specified using the `targetResolvers` property. Each sub key under `targetResolvers` is the name that will be given to the chosen card, and the value is the prompt properties. See the Death Trooper example above for reference.
 
 Once all targets are chosen, they will be set using their specified name under the `targetResolvers` property on the handler context object.
 
 <!-- TODO: update this section -->
-#### **IGNORE FOR NOW, WIP:** ~~Select options~~
+### **IGNORE FOR NOW, WIP:** ~~Select options~~
 
 Some abilities require the player (or their opponent) to choose between multiple options.  This is done in the same way as targets above, but by using the `mode` property set to `'select'`.  In addition, a `choices` object should be included, which contains key:value pairs where the key is the option to display to the player, and the value is either a function which takes the `context` object and returns a boolean indicating whether this option is legal, or a game action which will be evaluated on the basis of the specified target (or default as detailed below) to determine whether the choice is legal.  The selected option is stored in `context.select.choice` (or `context.selects[targetName].choice` for an ability with multiple targets).
 
@@ -266,7 +266,7 @@ this.action({
 });
 ```
 
-### Remembering past game events with state watchers
+## Remembering past game events with state watchers
 Some cards refer back to events that have happened previously in this phase or round, such as Medal Ceremony or the Cassian leader. To add this kind of game memory to a card, add a state watcher. Here is an example with Medal Ceremony:
 
 ```typescript
@@ -305,7 +305,7 @@ A "state watcher" is a set of event triggers which are used to log events that o
 
 For a list of available state watchers, see [StateWatcherLibrary](../server/game/stateWatchers/StateWatcherLibrary.ts).
 
-#### IT'S A TRAP: reading properties from state watcher results
+### IT'S A TRAP: reading properties from state watcher results
 When using a state watcher, it's important to remember that card properties will have changed since the relevant watched event(s) took place and the current properties of a card may be different than what they were when the event happened.
 
 As an example, consider the Vanguard Ace ability, which creates one experience token for each card played by the controller this phase. It uses a `CardsPlayedThisPhaseWatcher`, which returns the list of all cards played this phase by either player. Each entry gives the played card and the player who played it:
@@ -332,11 +332,11 @@ Since Vanguard Ace only counts cards that were played by its controller, we need
 
 Therefore, it is imporant that the code checks the provided `playedBy` property from the watcher, which recorded the acting player at the time the card was played. Otherwise, the card's behavior will be incorrect in some cases.
 
-### Using GameSystems for building ability effects
+## Using GameSystems for building ability effects
 
 In general, the effects of an ability should be implemented using game systems represented by the GameSystem class, which is turn wrapped by helper methods under the AbilityHelper import.
 
-#### Game Systems
+### Game Systems
 
 All ability types rely on GameSystems for making changes to game state.  Available game systems can be found in [GameSystemLibrary.ts](server\game\gameSystems\GameSystemLibrary.ts), along with any parameters and their defaults. The `cost` and `immediateEffect` fields of `AbilityHelper` provide access to the GameSystem classes for use in changing the game state as either the cost or the immediate effect of an ability, respectively. For example, the Grogu action ability uses the exhaust both as a cost (via `AbilityHelper.costs.exhaustSelf()`) and as an effect (via `AbilityHelper.immediateEffects.exhaust()`).
 
@@ -364,7 +364,7 @@ this.addActionAbility({
 });
 ```
 
-#### Limiting the number of uses
+### Limiting the number of uses
 
 Some actions have text limiting the number of times they may be used in a given period. You can pass an optional `limit` property using one of the duration-specific ability limiters. See `/server/game/abilitylimit.js` for more details.
 
@@ -376,7 +376,7 @@ this.addActionAbility({
 });
 ```
 
-#### Effect messages **EXAMPLES NEED UPDATING**
+### Effect messages **EXAMPLES NEED UPDATING**
 
 Once costs have been paid and targets chosen (but before the ability resolves), the game automatically displays a message in the chat box which tells both players the ability, costs and targets of the effect.  Game actions will automatically generate their own effect message, although this will only work for a single game action.  If the effects of the ability involve two or more game actions, or the effect is a lasting effect or uses a handler, then an `effect` property is required.  The effect property will be passed the target (card(s) or ring) of the effect (or the source if there are no targets) as its first parameter (and so can be referenced using `'{0}'` in the effect property string).  If other references are required, this can be done using curly bracket references in the effect string(`'{1}', '{2', etc`) and supplying an `effectArgs` property (which generally will be a function taking the `context` object):
 
@@ -407,7 +407,7 @@ this.action({
 });
 ```
 
-### Lasting effects ("for this phase", "for this attack")
+## Lasting effects ("for this phase", "for this attack")
 
 In some cases, a triggered or constant ability will create an ongoing effect with a specific time duration. This is called a "lasting" effect. The two most common examples in SWU are:
 
@@ -416,7 +416,7 @@ In some cases, a triggered or constant ability will create an ongoing effect wit
 
 Lasting effects use the same properties as constant abilities, above. How they are created depends on which type you are using (phase-lasting effects or attack-lasting effects).
 
-#### "For this phase" effects
+### "For this phase" effects
 
 Effects that last for the remainder of the phase are created using `AbilityHelper.immediateEffects.forThisPhaseCardEffect()`. Here is an example with Disarm:
 
@@ -435,7 +435,7 @@ public override setupCardAbilities() {
 }
 ```
 
-#### "For this attack" effects
+### "For this attack" effects
 
 Any lasting effects applied to the attacker or the defender for the duration of the attack can be added via the `attackerLastingEffects` and `defenderLastingEffects` properties of an attack. There is also a condition property which can be used to control whether the effect is applied. See Fleet Lieutenant for an example:
 
@@ -454,7 +454,7 @@ this.addWhenPlayedAbility({
 ```
 
 <!-- TODO: update this section -->
-#### **IGNORE THIS, STILL WIP:** ~~Actions outside of play~~
+### **IGNORE THIS, STILL WIP:** ~~Actions outside of play~~
 
 Certain actions, such as that of Ancestral Guidance, can only be activated while the character is in the discard pile. Such actions should be defined by specifying the `location` property with the location from which the ability may be activated. The player can then activate the ability by simply clicking the card. If there is a conflict (e.g. both the ability and playing the card normally can occur), then the player will be prompted.
 
@@ -466,23 +466,23 @@ this.action({
 })
 ```
 
-### Language
+## Language
 
-#### Game messages should begin with the player doing the action
+### Game messages should begin with the player doing the action
 
 Game messages should begin with the name of the player to ensure a uniform format and make it easy to see who triggered an ability.
 
 * **Bad**: Kaiu Shuichi triggers to gain 1 fate for Player1
 * **Good**: Player1 uses Kaiu Shuichi to gain 1 fate
 
-#### Game messages should not end in punctuation
+### Game messages should not end in punctuation
 
 No game messages should end in a period, exclaimation point or question mark.
 
 * **Bad**: Player1 draws 2 cards.
 * **Good**: Player1 draws 2 cards
 
-#### Game messages should use present tense.
+### Game messages should use present tense.
 
 All game messages should use present tense.
 
@@ -491,7 +491,7 @@ All game messages should use present tense.
 * **Good**: Player1 uses Isawa Masahiro to discard Miya Mystic
 * **Good**: Player1 chooses to discard Miya Mystic
 
-#### Targeting prompts should use the format "Choose a \<card type\>" where possible.
+### Targeting prompts should use the format "Choose a \<card type\>" where possible.
 
 Targeting prompts should ask the player to choose a card or a card of particular type to keep prompt titles relatively short, without specifying the final goal of card selection.
 
