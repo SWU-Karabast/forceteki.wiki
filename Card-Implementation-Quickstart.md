@@ -51,8 +51,8 @@ Each card class should start with an override of `getImplementationId()` which r
 Copy-paste these values into the card impl file, and add a static class variable `<className>.implemented = true` to mark for the system that the card is implemented. The final result should look like below:
 
 ```typescript
-import AbilityHelper from '../../AbilityHelper';
-import { NonLeaderUnitCard } from '../../core/card/NonLeaderUnitCard';
+import AbilityHelper from '../../../AbilityHelper';
+import { NonLeaderUnitCard } from '../../../core/card/NonLeaderUnitCard';
 
 export default class GroguIrresistible extends NonLeaderUnitCard {
     protected override getImplementationId() {
