@@ -1,5 +1,11 @@
 Welcome to the Forceteki Wiki!
 
-### Card Implementations
-- If you're just getting started, go to [[Card Implementation 1 ‐ Quickstart]]
-- For more advanced guides and a reference, go to [[Card Implementation 2 ‐ Advanced]]
+If you are:
+
+- Just getting started, go to [[Card Implementation Quickstart]].
+
+- Looking for advanced details on card implementation, see [[Advanced Card Implementation]] and [[Card Components Reference]].
+
+- Writing tests, go to our [[Test Implementation Guide]] or [[Test Writing Cheat Sheet]]
+
+- Trying to solve a code bug, see [[Debugging Guide]]
