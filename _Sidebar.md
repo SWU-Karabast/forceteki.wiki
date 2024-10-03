@@ -1,4 +1,5 @@
 [[Home]]
 
 # Card Implementation
-[[Card Implementation 2 ‐ Advanced]]
+[[Card Implementation Quickstart]]
+[[Advanced Card Behaviors]]
