@@ -13,3 +13,7 @@
 [[Card Testing Guide (WIP)]]
 
 [[Test Cheat Sheet]]
+
+# Debugging
+
+[[Debugging Guide]]
