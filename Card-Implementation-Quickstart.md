@@ -10,6 +10,9 @@ We have a policy of creating at least one unit test with each new card. Please s
 ## Debugging
 If you are having issues with your card implementation, see the [[Debugging Guide]].
 
+## Discord
+If you plan to contribute, please reach out in our [Discord server](https://discord.gg/N6ZgcZ3SfA) so we can communicate about PRs and say thanks!
+
 # Set up for implementation
 
 ## Find relevant info
