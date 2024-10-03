@@ -1,6 +1,4 @@
-# Unit Testing Cheat Sheet
-
-### Test Actions / Utilities
+## Test Actions / Utilities
 
 | Name | Example Test | Note |
 | --- | --- | --- |
@@ -14,7 +12,7 @@
 | player.setResourceCards() | N/A currently | Set the player's resource zone to the specified cards. |
 | player.findCardByName() | [Avenger](..\test\server\cards\01_SOR\units\AvengerHuntingStarDestroyer.spec.js) | Get the object reference for a specific card of a player's. Useful when the test harness cannot automatically create a `this.<card>` reference (typically when there is multiple of a single card). |
 
-### Custom Expectations
+## Custom Expectations
 
 | Name | Example Test | Note |
 | --- | --- | --- |
