@@ -1,5 +1,3 @@
-__TOC__
-
 # Basic Info
 To implement a card, follow the steps in this guide
 
