@@ -6,6 +6,6 @@ If you are:
 
 - Looking for advanced details on card implementation, see [[Advanced Card Behaviors]] and [[Card Components Reference]]
 
-- Writing tests, go to our [[Card Testing Guide (WIP)]] or [[Test Writing Cheat Sheet]]
+- Writing tests, go to our [[Card Testing Guide (WIP)]] or [[Test Cheat Sheet]]
 
 - Trying to solve a code bug, see [[Debugging Guide]]
