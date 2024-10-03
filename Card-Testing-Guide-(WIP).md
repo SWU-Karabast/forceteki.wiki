@@ -1,4 +1,4 @@
-# Writing Card Tests (WIP)
+# Writing Card Tests
 
 Unit tests for cards are located in [test/server/cards](../test/server/cards/).
 
