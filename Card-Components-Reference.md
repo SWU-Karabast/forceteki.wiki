@@ -214,7 +214,7 @@ In general, the effects of an ability should be implemented using game systems r
 
 ### Game Systems
 
-All ability types rely on GameSystems for making changes to game state.  Available game systems can be found in [GameSystemLibrary.ts](https://github.com/SWU-Karabast/forceteki/blob/main/server/game/gameSystems/GameSystemLibrary.ts), along with any parameters and their defaults. The `cost` and `immediateEffect` fields of `AbilityHelper` provide access to the GameSystem classes for use in changing the game state as either the cost or the immediate effect of an ability, respectively. For example, the Grogu action ability uses the exhaust both as a cost (via `AbilityHelper.costs.exhaustSelf()`) and as an effect (via `AbilityHelper.immediateEffects.exhaust()`).
+All ability types rely on GameSystems for making changes to game state.  Available game systems can be found in [GameSystemLibrary.ts](../server/game/gameSystems/GameSystemLibrary.ts), along with any parameters and their defaults. The `cost` and `immediateEffect` fields of `AbilityHelper` provide access to the GameSystem classes for use in changing the game state as either the cost or the immediate effect of an ability, respectively. For example, the Grogu action ability uses the exhaust both as a cost (via `AbilityHelper.costs.exhaustSelf()`) and as an effect (via `AbilityHelper.immediateEffects.exhaust()`).
 
 ```typescript
 this.addActionAbility({
