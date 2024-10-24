@@ -20,7 +20,7 @@ If you plan to contribute, please reach out in our [Discord server](https://disc
 ### Choose a card
 For set 1 - 3 implementation we are maintaining a [Google Doc](https://docs.google.com/spreadsheets/d/1ewhU2NMK7_N1ZzEzswJvmyz_UOenYHWW9pXfzDttFsg/edit?usp=sharing) for tracking which cards are ready to be implemented and who is working on which card. Please check this list before choosing a card to work on. If you are just getting started, please choose a card marked "Easy" to smooth the onboarding process.
 
-_NOTE_: Our first goal is to implement the set 1 starter decks. If possible, please prioritize cards from those decks. They are marked with the "Starter Deck" checkbox.
+**IMPORTANT**: there are still some missing engine features so that some card abilities can't be implemented yet. Check the "Can be Implemented" column before choosing a card to work on.
 
 Note that some cards are marked as **Trivial** in the document. These cards either have no text or only have keywords, which do not require explicit implementation. We will auto-generate implementation files for all trivial cards so do not choose one of these to implement manually.
 
