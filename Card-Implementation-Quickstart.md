@@ -104,11 +104,11 @@ The ability types and methods are:
 
 | Ability Type | Method | Definition | Example Cards |
 | --- | --- | --- | --- |
-| Constant ability | addConstantAbility | Abilities with no bold text that have an ongoing effect | [Entrenched](../server/game/cards/01_SOR/Entrenched.ts), [Sabine](../server/game/cards/01_SOR/SabineWrenExplosivesArtist.ts) |
-| Action ability | addActionAbility | Abilities with bold text and a cost that provide an action the player can take | [Grogu](../server/game/cards/02_SHD/GroguIrresistible.ts), [Salacious Crumb](../server/game/cards/02_SHD/SalaciousCrumbObnoxiousPet.ts) |
-| Triggered ability | addTriggeredAbility | Abilities with bold text that trigger off of a game event to provide some effect | [Avenger](../server/game/cards/01_SOR/AvengerHuntingStarDestroyer.ts), [Fleet Lieutenant](../server/game/cards/01_SOR/FleetLieutenant.ts) |
-| Event ability | setEventAbility | Any ability printed on an Event card | [Daring Raid](../server/game/cards/02_SHD/DaringRaid.ts), [Vanquish](../server/game/cards/01_SOR/Vanquish.ts) |
-| Epic action ability | setEpicActionAbility | The Epic Action ability on a Base or Leader card | [Tarkintown](../server/game/cards/01_SOR/Tarkintown.ts) |
+| Constant ability | addConstantAbility | Abilities with no bold text that have an ongoing effect | [Entrenched](../server/game/cards/01_SOR/upgrades/Entrenched.ts), [Sabine](../server/game/cards/01_SOR/units/SabineWrenExplosivesArtist.ts) |
+| Action ability | addActionAbility | Abilities with bold text and a cost that provide an action the player can take | [Grogu](../server/game/cards/02_SHD/units/GroguIrresistible.ts), [Salacious Crumb](../server/game/cards/02_SHD/units/SalaciousCrumbObnoxiousPet.ts) |
+| Triggered ability | addTriggeredAbility | Abilities with bold text that trigger off of a game event to provide some effect | [Avenger](../server/game/cards/01_SOR/units/AvengerHuntingStarDestroyer.ts), [Fleet Lieutenant](../server/game/cards/01_SOR/units/FleetLieutenant.ts) |
+| Event ability | setEventAbility | Any ability printed on an Event card | [Daring Raid](../server/game/cards/02_SHD/events/DaringRaid.ts), [Vanquish](../server/game/cards/01_SOR/events/Vanquish.ts) |
+| Epic action ability | setEpicActionAbility | The Epic Action ability on a Base or Leader card | [Tarkintown](../server/game/cards/01_SOR/bases/Tarkintown.ts) |
 | Replacement ability | addReplacementAbility | Any ability using the term "would" or "instead" which modifies another effect | [Shield](../server/game/cards/01_SOR/Shield.ts) |
 | Keyword ability | N/A, handled automatically | Abilities provided by keywords | See [keyword unit tests](../test/server/core/abilities/keyword/) |
 
