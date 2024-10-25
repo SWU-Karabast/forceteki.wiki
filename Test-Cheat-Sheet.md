@@ -2,7 +2,7 @@
 
 | Name | Example Test | Note |
 | --- | --- | --- |
-| player.clickCard() | [Wing Leader](..\test\server\cards\01_SOR\units\WingLeader.spec.js) | Clicks a card. Will throw an error if there is no response to the click. |
+| player.clickCard() | [Wing Leader](..\test\server\cards\01_SOR\units\WingLeader.spec.ts) | Clicks a card. Will throw an error if there is no response to the click. |
 | player.clickPrompt() | [Yoda](..\test\server\cards\01_SOR\units\YodaOldMaster.spec.js) | Clicks a prompt button (not a card) |
 | player.passAction() | [Snowtrooper Lieutenant](..\test\server\cards\01_SOR\units\SnowtrooperLieutenant.spec.js) | Player passes their current action in the action phase. |
 | this.moveToNextActionPhase() | [Disarm](..\test\server\cards\01_SOR\events\Disarm.spec.js) | All players pass and then the game fast-forwards to the next action phase. No cards will be resourced. |
