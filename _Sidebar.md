@@ -1,6 +1,8 @@
 # Getting Started
 [[Home]]
 
+[[Client & Server Setup]]
+
 # Card Implementation
 
 [[Card Implementation Quickstart]]
