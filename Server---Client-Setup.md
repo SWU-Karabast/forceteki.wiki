@@ -29,7 +29,7 @@ npm run dev
 
 ## Playing the game
 
-For the current alpha build you can open two tabs. In one tab you will navigate to [http://localhost:3000/GameBoard](http://localhost:3000/GameBoard). This will put you in the players spot currently set to the Darth Vader Starter Deck.
+For the current alpha build you can open two tabs. In one tab you will navigate to [http://localhost:3000/GameBoard](http://localhost:3000/GameBoard). This will put you in the player's spot currently set to the Darth Vader Starter Deck.
 
 In the other tab navigate to [http://localhost:3000/GameBoard?player=ThisIsTheWay](http://localhost:3000/GameBoard?player=ThisIsTheWay). This will load up the perspective of the Luke Skywalker deck. 
 
