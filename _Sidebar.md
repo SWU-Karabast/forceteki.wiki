@@ -3,6 +3,8 @@
 
 [[Client & Server Setup]]
 
+[[Frontend Integration Guide]]
+
 # Card Implementation
 
 [[Card Implementation Quickstart]]
