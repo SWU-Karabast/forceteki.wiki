@@ -33,4 +33,5 @@ In `app/_contexts/Game.context` (this is in the client code) we establish our cl
 
 Most components require very few props, usually just which player they belong to, and will then pull the information it needs directly from state. If there is any information that is needed that is not present in the gamestate object, but is something that would be handled by the engine, you should look at the previously mentioned methods to see if that information can be added there. 
 
+Majority of the communication with the server will be handled by the `onClick` even found on `GameCard.ts` or through the `menuButton` events on prompts. If there is some information you are missing and you're not sure where it should come from please bring it up in the frontend discord channel and we'll figure out where that should live. 
 
