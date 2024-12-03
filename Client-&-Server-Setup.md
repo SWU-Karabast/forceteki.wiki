@@ -14,10 +14,12 @@ SECRET="verysecret"
 
 The following instructions will install the required dependencies, download card data, and build the compiled javascript to run the server. The last command starts the game server node. If done successfully the console should inform you that the server is running on port 9500.
 
+```
 npm install
 npm run get-cards
 npm run build
 node ./build/server/gamenode
+```
 
 ### Preparing the client
 
