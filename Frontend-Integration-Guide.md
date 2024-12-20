@@ -2,7 +2,7 @@ This page goes over the integration between the game engine, the game server, an
 
 ## The GameServer and Lobbies ##
 
-The GameServer oject hendles all of the traffic for creating, joining, and communicating with games. We use HTTP methods to handle any requests outside of a lobby or game. These are definied in `GameServer.setupAppRoutes`. Most of these functions will handle creating a lobby, joining a lobby, and reporting information about all lobbies for use in the frontend. 
+The GameServer object handles all of the traffic for creating, joining, and communicating with games. We use HTTP methods to handle any requests outside of a lobby or game. These are definied in `GameServer.setupAppRoutes`. Most of these functions will handle creating a lobby, joining a lobby, and reporting information about all lobbies for use in the frontend. 
 
 Once a user joins a lobby we establish a websocket connection where lobby and game messages will be handled. This connection to a game is established in `server/gamenode/Lobby.addLobbyUser` and connects that socket to a channel so that messages are only received by connections that share the same Lobby. 
 
