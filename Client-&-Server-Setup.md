@@ -2,23 +2,12 @@ You will need to clone the repo here as well as the client repo which can be fou
 
 ### Preparing the server
 
-A `.env` file should be created in the project root with the following contents
-
-```
-GAME_NODE_HOST="localhost"
-GAME_NODE_NAME="test1"
-GAME_NODE_SOCKET_IO_PORT="9500"
-ENVIRONMENT="development"
-SECRET="verysecret"
-```
-
-The following instructions will install the required dependencies, download card data, and build the compiled javascript to run the server. The last command starts the game server node. If done successfully the console should inform you that the server is running on port 9500.
+The following instructions will install the required dependencies, download card data, and build the compiled javascript to run the server. The current run command includes creating local environment variables and creating all of the necessary test files. If done successfully the console should inform you that the server is running on port 9500.
 
 ```
 npm install
 npm run get-cards
-npm run build
-node ./build/server/gamenode
+npm run dev
 ```
 
 ### Preparing the client
@@ -31,10 +20,12 @@ npm run dev
 
 ## Playing the game
 
-For the current alpha build you can open two tabs. In one tab you will navigate to [http://localhost:3000/GameBoard](http://localhost:3000/GameBoard). This will put you in the player's spot currently set to the Darth Vader Starter Deck.
+The current flow for creating a game largely follows the normal game flow you would expect. We have created 2 default users that have dedicated logins, Order66 (player1) and ThisIsTheWay (player2). After starting up both servers log in as Order66. From here you can create a game from the create game form on the home screen. The form can be left blank to create a game with the default Set 1 starter decks or a deck link from swudb.com[https://swudb.com/] can be used to load up a custom deck. The creates a custom game lobby. 
 
-In the other tab navigate to [http://localhost:3000/GameBoard?player=ThisIsTheWay](http://localhost:3000/GameBoard?player=ThisIsTheWay). This will load up the perspective of the Luke Skywalker deck. 
+Open a privacy mode tab and log in as ThisIsTheWay. On the homescreen you should see the custom lobby as a joinable game. Click join game to join the lobby. Currently the second player deck cannot be set from the default. Click Start Game as Order66 and then click Start Game as ThisIsTheWay. This should start your game. 
 
-### Loading other cards
+### Testing cards with custom game setups
 
-The default decks live in a json file at `/server/gamenode/defaultGame.json`. You can add or replace a deck card by pasting in its data from the card json in `test/json/Card`. We currently don't have any deck validation so I would recommend putting a higher count on the card to ensure that you draw it early in order to test it. 
+The current system also has the ability to setup custom game scenarios that can be started with a definied setup. In `test/gameSetups` there is a defaultTemplate that shows the options available for setting up a game. New setups can be created in this directly and will be loaded into the build folder when starting the server with `npm run dev`
+
+To start one of these games log in as Order66 and the Test section will become available in the middle column of the home page. Clicking the button with the name of the desired setup will immediately start the game. The game can be joined as ThisIsTheWay by loggin in as that user in a private browsing tab and navigating to `http://localhost:3000/GameBoard`
