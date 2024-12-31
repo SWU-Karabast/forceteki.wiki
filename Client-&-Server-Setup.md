@@ -28,4 +28,7 @@ Open a privacy mode tab and log in as ThisIsTheWay. On the homescreen you should
 
 The current system also has the ability to setup custom game scenarios that can be started with a definied setup. In `test/gameSetups` there is a defaultTemplate that shows the options available for setting up a game. New setups can be created in this directly and will be loaded into the build folder when starting the server with `npm run dev`
 
-To start one of these games log in as Order66 and the Test section will become available in the middle column of the home page. Clicking the button with the name of the desired setup will immediately start the game. The game can be joined as ThisIsTheWay by loggin in as that user in a private browsing tab and navigating to `http://localhost:3000/GameBoard`
+To start one of these games:
+1. Log in as Order66 and the Test section will become available in the middle column of the home page
+2. Clicking the button with the name of the desired setup will immediately start the game
+3. The game can be joined as ThisIsTheWay by logging in as that user in a private browsing tab, then open the Test section and click "Join test game"
