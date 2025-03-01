@@ -58,7 +58,7 @@ The instructions in this section will show you how to step through the overall g
 
 When you hit the breakpoint above, create a variable watch for `this.pipeline` and expand it. Your debug panel should now look like below:
 
-![](./images/image-1.png)
+![test](./images/image-1.png)
 
 Quick summary of the important information in the image above:
 
