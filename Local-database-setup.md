@@ -28,7 +28,7 @@ GOOGLE_CLIENT_ID="xxxx-xxxxx-xxxx-xxxx"
 GOOGLE_CLIENT_SECRET="xxxx-xxxxx-xxxx-xxxx"
 NEXTAUTH_SECRET="same_secret_as_backend"
 ```
-7. In the Forceteki server side add this ENV variables
+7. In the Forceteki server side add this ENV variable. Keep in mind that both NEXTAUTH_SECRET in the FE and BE need to be the same!
 ```ts
 NEXTAUTH_SECRET="same_secret_as_frontend"
 ```
