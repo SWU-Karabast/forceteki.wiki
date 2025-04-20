@@ -5,6 +5,8 @@
 
 [[Frontend Integration Guide]]
 
+[[Local database setup]]
+
 # Card Implementation
 
 [[Card Implementation Quickstart]]
