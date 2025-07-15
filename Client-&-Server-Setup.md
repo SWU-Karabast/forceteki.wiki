@@ -20,9 +20,9 @@ npm run dev
 
 ## Playing the game
 
-The current flow for creating a game largely follows the normal game flow you would expect. We have created 2 default users that have dedicated logins, Order66 (player1) and ThisIsTheWay (player2). After starting up both servers log in as Order66. From here you can create a game from the create game form on the home screen. Use the form to provide a deck link from one of the standard deckbuilding sites. Use the tabs to select whether to join the queue or to create a public or private lobby.
+The current flow for creating a game largely follows the normal game flow you would expect. We have created 2 default users that have dedicated logins, Order66 (player1) and ThisIsTheWay (player2). After starting up both servers log in as Order66. From here you can create a game from the create game form on the home screen. Use the form to provide a deck link from one of the standard deckbuilding sites. Use the tabs to select the create lobby mode and create a public lobby.
 
-Open a privacy mode tab and log in as ThisIsTheWay. On the homescreen you should see the custom lobby as a joinable game. Click join game to join the lobby. Currently the second player deck cannot be set from the default. Click Start Game as Order66 and then click Start Game as ThisIsTheWay. This should start your game. 
+Open a privacy mode tab and log in as ThisIsTheWay. On the homescreen you should see the custom lobby as a joinable game if you selected a public lobby. Click join game to join the lobby. Load a deck using the form in the top-left the same as when creating the lobby. Click Start Game as Order66 and then click Start Game as ThisIsTheWay. This should start your game. 
 
 ### Testing cards with custom game setups
 
