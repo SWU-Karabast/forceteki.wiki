@@ -381,11 +381,14 @@ Static upgrade stat bonuses from the printed upgrade values are automatically in
 
 #### Attachment requirements
 
-Some cards can only attach to cards that meet certain requirements. These requirements can be set with the `setAttachCondition()` method, which accepts a handler method accepting a potential card to attach to and returns true if the card is a legal attach target for this upgrade. See Vambrace Grappleshot, which can only attach to non-vehicles:
+Some cards can only attach to cards that meet certain requirements. These requirements can be set with the `setAttachCondition()` method. This method accepts a handler, which takes an `IAttachCardContext` and returns true if the upgrade can be legally attached based on the `context`. The context contains information about the potential attachment, including the attach target and controller of the upgrade. See The Mandalorian's Rifle, which can only attach to a friendly non-vehicle unit:
 
 ```typescript
 public override setupCardAbilities() {
-    this.setAttachCondition((card: Card) => !card.hasSomeTrait(Trait.Vehicle));
+    this.setAttachCondition((context) => 
+        context.attachTarget.controller === context.controllingPlayer &&    // friendly
+        !context.attachTarget.hasSomeTrait(Trait.Vehicle)                   // non-vehicle
+    );
 
     // ...set abilities here ...
 }
