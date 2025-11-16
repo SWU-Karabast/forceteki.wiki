@@ -1,4 +1,4 @@
-Note:_ Keep in mind for the S3 to work we need the dynamoDB setup locally aswell which can be found in [[Local database setup]]_
+Note: _Keep in mind for the S3 to work we need the dynamoDB setup locally aswell which can be found in [[Local database setup]]_
 
 Hello everyone! To initialize a local S3 adobe/s3mock container you first need the following requirements:
 
