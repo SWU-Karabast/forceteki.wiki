@@ -33,6 +33,8 @@ aws --endpoint-url=http://localhost:9090 s3 ls
 aws --endpoint-url=http://localhost:9090 s3 ls s3://karabast-customization/
 ```
 
+Congrats! If you made it this far you can safely run and upload new images to the S3 Mock container via the ModPage. If you want to populate with cosmetics from the S3 follow the following steps.
+
 ### Step 2 data & images
 We move all of the images that can be found on the production S3 into the folder images-scripts/images/ the structure should be:
 ```
