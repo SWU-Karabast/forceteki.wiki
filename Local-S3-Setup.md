@@ -1,9 +1,14 @@
+Note:_ Keep in mind for the S3 to work we need the dynamoDB setup locally aswell which can be found in [[Local database setup]]_
+
 Hello everyone! To initialize a local S3 adobe/s3mock container you first need the following requirements:
 
 - Docker installed
 - AWS CLI installed (optional)
 
 All the following steps need to be done in the [client project](https://github.com/SWU-Karabast/forceteki-client)
+
+### Step 1 initializing the Adobe/S3Mock
+
 First we need to setup the env variables for a local setup the following should work and need to be set:
 ```
 USE_LOCAL_S3="true"
@@ -28,4 +33,23 @@ aws --endpoint-url=http://localhost:9090 s3 ls
 aws --endpoint-url=http://localhost:9090 s3 ls s3://karabast-customization/
 ```
 
-Keep in mind for the S3 to work correctly we need the dynamoDB setup locally aswell which can be found in [[Local database setup]]
+### Step 2 data & images
+We move all of the images that can be found on the production S3 into the folder images-scripts/images/ the structure should be:
+```
+images-scripts/images/backgrounds
+images-scripts/images/cardbacks
+images-scripts/images/playmats
+```
+We then run the upload-local-s3.ts script found in images-scripts/upload-local-s3.ts 
+```
+ts-node images-scripts/upload-local-s3.ts
+```
+This will populate our local docker S3Mock container with the data.
+
+### Step 3 Seeding the dynamoDB with card urls:
+These steps are run in the [backend repository](https://github.com/SWU-Karabast/forceteki).
+there is a script in scripts/seed-dynamo.ts with which we can see the dynamoDB with all the image paths and types. Since it is a TS script we need to run it in the root folder as:
+```shell
+ts-node scripts/seed-dynamo.ts
+```
+this should now populate the dynamoDB with the correct urls.
