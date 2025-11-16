@@ -48,8 +48,14 @@ This will populate our local docker S3Mock container with the data.
 
 ### Step 3 Seeding the dynamoDB with card urls:
 These steps are run in the [backend repository](https://github.com/SWU-Karabast/forceteki).
-there is a script in scripts/seed-dynamo.ts with which we can see the dynamoDB with all the image paths and types. Since it is a TS script we need to run it in the root folder as:
+The needed env variable for this to successfully run is 
+```
+USE_LOCAL_DYNAMODB="true"
+```
+and a local instance of the DynamoDB.
+
+Afterwards there is a script in scripts/seed-dynamo.ts with which we can see the dynamoDB with all the image paths and types. Since it is a TS script we need to run it in the root folder as:
 ```shell
 ts-node scripts/seed-dynamo.ts
 ```
-this should now populate the dynamoDB with the correct urls.
+this should now populate the dynamoDB with the correct urls. 
