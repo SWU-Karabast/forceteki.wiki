@@ -7,6 +7,8 @@
 
 [[Local database setup]]
 
+[[Local S3 Setup]]
+
 # Card Implementation
 
 [[Card Implementation Quickstart]]
