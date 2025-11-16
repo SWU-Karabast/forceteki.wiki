@@ -27,3 +27,5 @@ aws --endpoint-url=http://localhost:9090 s3 ls
 # list objects
 aws --endpoint-url=http://localhost:9090 s3 ls s3://karabast-customization/
 ```
+
+Keep in mind for the S3 to work correctly we need the dynamoDB setup locally aswell which can be found in [[Local database setup]]
