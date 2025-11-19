@@ -9,7 +9,7 @@ All the following steps need to be done in the [client project](https://github.c
 
 ### Step 1 initializing the Adobe/S3Mock
 
-First we need to setup the env variables for a local setup the following should work and need to be set:
+First we need to setup the env variable for a local setup the following should work and need to be set:
 ```
 USE_LOCAL_S3="true"
 ```
@@ -32,29 +32,25 @@ aws --endpoint-url=http://localhost:9090 s3 ls s3://karabast-customization/
 
 Congrats! If you made it this far you can safely run and upload new images to the S3 Mock container via the ModPage. If you want to populate with cosmetics from the S3 follow the following steps.
 
-### Step 2 data & images
-We move all of the images that can be found on the production S3 into the folder images-scripts/images/ the structure should be:
-```
-images-scripts/images/backgrounds
-images-scripts/images/cardbacks
-images-scripts/images/playmats
-```
-We then run the upload-local-s3.ts script found in images-scripts/upload-local-s3.ts 
-```
-ts-node images-scripts/upload-local-s3.ts
-```
-This will populate our local docker S3Mock container with the data.
-
-### Step 3 Seeding the dynamoDB with card urls:
+### Step 2 Seeding the dynamoDB and S3 mock container with cosmetics data:
 These steps are run in the [backend repository](https://github.com/SWU-Karabast/forceteki).
 The needed env variable for this to successfully run is 
 ```
 USE_LOCAL_DYNAMODB="true"
+AWS_ACCESS_KEY_ID=<ask an admin for details>
+AWS_SECRET_ACCESS_KEY=<ask an admin for details>
 ```
-and a local instance of the DynamoDB.
+and a **local instance of the DynamoDB**.
 
-Afterwards there is a script in scripts/seed-dynamo.ts with which we can see the dynamoDB with all the image paths and types. Since it is a TS script we need to run it in the root folder as:
+We first run the script from the root folder of the project:
+
+```shell
+ts-node scripts/syncS3
+```
+This will populate the S3 mock container with data from our production container.
+
+Afterwards there is a script in scripts/seed-dynamo.ts with which we can save all the image paths and types into the local DynamoDB. We run it in the root folder with:
 ```shell
 ts-node scripts/seed-dynamo.ts
 ```
-this should now populate the dynamoDB with the correct urls. 
+this should now populate the dynamoDB with the correct urls. Afterwards all cardbacks, backgrounds, playmats should be available in the preferences tab.
