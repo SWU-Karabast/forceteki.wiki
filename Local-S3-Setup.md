@@ -61,3 +61,8 @@ To add a administrator locally you need to edit **scripts/seedAdmin.ts**.ts and 
 ```
 const myUserId = 'None'; // e.g. 'ID of your local administrator'
 ``` 
+
+after you set the admin ID you can run the script using:
+```
+ts-node scripts/seedAdmin.ts
+```
