@@ -12,9 +12,6 @@ All the following steps need to be done in the [client project](https://github.c
 First we need to setup the env variables for a local setup the following should work and need to be set:
 ```
 USE_LOCAL_S3="true"
-LOCAL_S3_ENDPOINT="http://localhost:9090"
-LOCAL_S3_ACCESS_KEY="accessKey1"
-LOCAL_S3_SECRET_KEY="verySecretKey1"
 ```
 
 
