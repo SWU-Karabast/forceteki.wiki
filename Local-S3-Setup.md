@@ -25,9 +25,11 @@ To see whether the container works or is available you can use the following com
 ```shell
 # list buckets
 aws --endpoint-url=http://localhost:9090 s3 ls
+# you should see yyy-mm-dd hh:mm:ss karabast-customization
 
 # list objects
 aws --endpoint-url=http://localhost:9090 s3 ls s3://karabast-customization/
+# in the beginning this command should display nothing since we don't have anything populated.
 ```
 
 Congrats! If you made it this far you can safely run and upload new images to the S3 Mock container via the ModPage. If you want to populate with cosmetics from the S3 follow the following steps.
