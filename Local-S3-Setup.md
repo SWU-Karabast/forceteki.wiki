@@ -5,7 +5,7 @@ Hello everyone! To initialize a local S3 adobe/s3mock container you first need t
 - Docker installed
 - AWS CLI installed (optional)
 
-All the following steps need to be done in the [client project](https://github.com/SWU-Karabast/forceteki-client)
+All the steps in step 1 need to be done in the [client project](https://github.com/SWU-Karabast/forceteki-client)
 
 ### Step 1 initializing the Adobe/S3Mock
 
