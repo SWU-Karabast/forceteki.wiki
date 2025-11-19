@@ -32,7 +32,7 @@ aws --endpoint-url=http://localhost:9090 s3 ls s3://karabast-customization/
 # in the beginning this command should display nothing since we don't have anything populated.
 ```
 
-Congrats! If you made it this far you can safely run and upload new images to the S3 Mock container via the ModPage. If you want to populate with cosmetics from the S3 follow the following steps.
+Congrats! If you made it this far you can safely run and upload new images to the S3 Mock container via the ModPage ( a local instance of DynamoDB is required). If you want to populate with cosmetics from the S3 follow the next steps.
 
 ### Step 2 Seeding the dynamoDB and S3 mock container with cosmetics data:
 These steps are run in the [backend repository](https://github.com/SWU-Karabast/forceteki).
