@@ -47,7 +47,7 @@ and a **local instance of the DynamoDB**.
 We first run the script from the root folder of the project:
 
 ```shell
-ts-node scripts/syncS3
+ts-node scripts/syncS3.ts
 ```
 This will populate the S3 mock container with data from our production container.
 
