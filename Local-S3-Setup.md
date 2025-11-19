@@ -51,8 +51,13 @@ ts-node scripts/syncS3.ts
 ```
 This will populate the S3 mock container with data from our production container.
 
-Afterwards there is a script in scripts/seed-dynamo.ts with which we can save all the image paths and types into the local DynamoDB. We run it in the root folder with:
+Afterwards there is a script in **scripts/seed-dynamo.ts** with which we can save all the image paths and types into the local DynamoDB. We run it in the root folder with:
 ```shell
 ts-node scripts/seed-dynamo.ts
 ```
 this should now populate the dynamoDB with the correct urls. Afterwards all cardbacks, backgrounds, playmats should be available in the preferences tab.
+
+To add a administrator locally you need to edit **scripts/seedAdmin.ts**.ts and change the value of myUserId to that of the administrator you wish to set. This script will create only 1 admin.
+```
+const myUserId = 'None'; // e.g. 'ID of your local administrator'
+``` 
