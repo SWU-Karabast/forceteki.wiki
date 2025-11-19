@@ -17,7 +17,7 @@ USE_LOCAL_S3="true"
 
 To begin the adobe/s3Mock you then run the following command
 ```shell
-docker compose up -d
+docker compose up -d # The -d here is so it runs in the background if you want to shut it down later on run docker compose down
 ```
 this should start up the docker container and persist any files uploaded. 
 
