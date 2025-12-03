@@ -1,4 +1,7 @@
-You will need to clone the repo here as well as the client repo which can be found [here](https://github.com/SWU-Karabast/forceteki-client)
+You will need to clone two repos for a full local dev test setup:
+
+- forceteki repo (where this wiki is found)
+- the client repo which can be found [here](https://github.com/SWU-Karabast/forceteki-client)
 
 ### Preparing the server (forceteki repo)
 
