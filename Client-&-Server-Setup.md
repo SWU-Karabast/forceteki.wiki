@@ -1,6 +1,6 @@
 You will need to clone the repo here as well as the client repo which can be found [here](https://github.com/SWU-Karabast/forceteki-client)
 
-### Preparing the server
+### Preparing the server (forceteki repo)
 
 The following instructions will install the required dependencies, download card data, and build the compiled javascript to run the server. The current run command includes creating local environment variables and creating all of the necessary test files. If done successfully the console should inform you that the server is running on port 9500.
 
@@ -10,7 +10,7 @@ npm run get-cards
 npm run dev
 ```
 
-### Preparing the client
+### Preparing the client (forceteki-client repo)
 
 All that is needed to start the client is to run the following 2 commands
 ```
