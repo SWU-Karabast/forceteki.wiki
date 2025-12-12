@@ -28,10 +28,13 @@ GOOGLE_CLIENT_ID="xxxx-xxxxx-xxxx-xxxx"
 GOOGLE_CLIENT_SECRET="xxxx-xxxxx-xxxx-xxxx"
 NEXTAUTH_SECRET="same_secret_as_backend"
 ```
-7. In the Forceteki server side add this ENV variable. Keep in mind that both NEXTAUTH_SECRET in the FE and BE need to be the same!
+7. In the Forceteki server side add these ENV variables. Keep in mind that both NEXTAUTH_SECRET in the FE and BE need to be the same!
 ```ts
+USE_LOCAL_DYNAMODB="true"
 NEXTAUTH_SECRET="same_secret_as_frontend"
 ```
-After doing all these steps you should be able to login with either discord or google. 
+After doing all these steps you should be able to login with either discord or google.
+
+**IMPORTANT:** When you're done testing, change `USE_LOCAL_DYNAMODB` back to `"false"`. If it is enabled, the dev server won't run without docker turned on.
 
 Additional note. To view the database locally I recommend using [NoSQLWorkBench](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.html) since its amazons own tool and works out of the box with DynamoDB.
