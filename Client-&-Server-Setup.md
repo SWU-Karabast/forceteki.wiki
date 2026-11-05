@@ -25,6 +25,9 @@ npm run dev
 
 Once both the server and client processes are running (the `run dev` commands above), navigate to `http://localhost:3000` in a browser. After a brief loading period you'll see the karabast main screen.
 
+### Shared auth secret
+To use the test accounts for loading predefined game setups, add a `NEXT_AUTH_SECRET` variable to the .env files of both the client and the server. The value can be anything, but it must be identical in both.
+
 ### Testing with custom lobbies
 The current flow for creating a game largely follows the normal game flow you would expect. After loading the site, you can create a game from the create game form on the home screen or queue for a lobby game (login is not required). To play as a second user, open an incognito tab or equivalent and queue / join the existing lobyb.
 
